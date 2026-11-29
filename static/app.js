@@ -2,6 +2,7 @@
 "use strict";
 
 const HC = (() => {
+  const APP = "Catalyst";  // the app's own name; the event/session name never replaces it
   const COLORS = ["#1a73e8", "#ea4335", "#f9ab00", "#1e8e3e", "#a142f4", "#12b5cb", "#e8710a", "#d01884"];
   const TIER = ["Locked", "Bronze", "Silver", "Gold"];
   const METRICS = {
@@ -223,7 +224,7 @@ const HC = (() => {
 
   async function nav(active) {
     try { config = await api("/api/config"); } catch (_) { config = { name: "Catalyst" }; }
-    document.title = document.title.replace("{event}", config.name);
+    document.title = document.title.replace("{event}", APP);
     announce(config.announcement);
     if (active !== "admin" && config.winners) renderWinnersPopup(config.winners);
     if (active !== "admin") {
@@ -240,14 +241,14 @@ const HC = (() => {
     if (el) {
       el.className = "nav";
       el.innerHTML = `<div class="wrap">
-        <a class="brand" href="${withS("/")}"><img class="brand-mark" src="/static/favicon.svg" alt="" width="30" height="30"><span class="brand-text"><span>${esc(config.name)}</span><small class="brand-tag">Live agent leaderboard</small></span></a>
+        <a class="brand" href="${withS("/")}"><img class="brand-mark" src="/static/favicon.svg" alt="" width="30" height="30"><span class="brand-text"><span>${APP}</span><small class="brand-tag">Live agent leaderboard</small></span></a>
         <nav class="nav-links"><div class="nav-pill">${links.map(([h, l, k]) => `<a href="${withS(h)}" class="${k === active ? "active" : ""}">${l}</a>`).join("")}</div>
         <a href="${withS("/join")}" class="cta">${me() ? "My sync" : "Join free"} ${icon("out", 15)}</a></nav></div>`;
     }
     const foot = document.getElementById("footer");
     if (foot) {
       foot.className = "footer";
-      foot.innerHTML = `<div class="wrap"><span>${esc(config.name)} · live agent telemetry</span><span><a href="${withS("/admin")}" style="color:inherit;text-decoration:none;opacity:0.8;font-weight:600;">🔒 Admin Console</a> &middot; Only counts, tool names and timings leave a laptop.</span></div>`;
+      foot.innerHTML = `<div class="wrap"><span>${APP} · live agent leaderboard</span><span><a href="${withS("/admin")}" style="color:inherit;text-decoration:none;opacity:0.8;font-weight:600;">🔒 Admin Console</a> &middot; Only counts, tool names and timings leave a laptop.</span></div>`;
     }
     return config;
   }
@@ -367,6 +368,6 @@ const HC = (() => {
   }
 
   return { esc, fmt, fmtFull, fmtUsd, fmtHours, fmtPct, fmtMetric, fmtBadgeValue, ago, api, avatar, colorFor, memberColor, link,
-    icon, badge, badges, badgeRow, nav, me, countUp, shapes, describe, feedItem, toast, listen, hourlyBars,
+    APP, icon, badge, badges, badgeRow, nav, me, countUp, shapes, describe, feedItem, toast, listen, hourlyBars,
     copyButtons, withS, announce, METRICS, TIER, COLORS };
 })();

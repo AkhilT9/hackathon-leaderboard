@@ -1,5 +1,5 @@
 """
-Builds a professional, clean PDF for Hackathon AI Agent Observability Quickstart Guide.
+Builds a professional, clean PDF for the Catalyst Hackathon Quickstart Guide.
 Fixes all text overlaps, uses vector bullets, and structures content chronologically:
 1. 30-Second Quick Tour in Browser (No setup)
 2. 1-Minute Hands-On Participant Setup (Run 1 command)
