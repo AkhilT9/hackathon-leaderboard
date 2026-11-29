@@ -15,9 +15,9 @@
   --blue: hsl(221 83% 53%);
   --blue-deep: hsl(224 76% 40%);
   --sky: hsl(199 89% 60%);
-  --red: #e5484d;
-  --yellow: #f5a524;
-  --green: #16a34a;
+  --red: #ea4335;
+  --yellow: #f9ab00;
+  --green: #1e8e3e;
   --gold: #c9971c;
   --silver: #8d97a5;
   --bronze: #b0652a;
@@ -29,7 +29,8 @@
   --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
-  --io: linear-gradient(100deg, #1450d2 0%, var(--sky) 45%, #2463eb 70%, #143694 100%);
+  /* AIYatra's blue-to-sky shine, carried on into the bright reds, yellows and greens */
+  --io: linear-gradient(100deg, #1450d2 0%, var(--sky) 22%, #2563eb 40%, #ea4335 62%, #f9ab00 80%, #1e8e3e 100%);
   color-scheme: light;
 }
 
@@ -67,25 +68,36 @@ button, input, select { font: inherit; color: inherit; }
 
 /* ---------- navigation ---------- */
 .nav {
-  position: sticky; top: 0; z-index: 50; height: 64px;
-  background: rgba(255, 255, 255, .78); backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid hsl(214 60% 90% / .7);
+  position: sticky; top: 0; z-index: 50; height: 76px;
+  background: rgba(255, 255, 255, .6); backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid transparent;
 }
 .nav .wrap { height: 100%; display: flex; align-items: center; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -.03em; white-space: nowrap; }
-.brand-mark { width: 24px; height: 24px; display: block; }
-.nav-links { display: flex; gap: 4px; margin-left: auto; align-items: center; }
+.brand-mark { width: 30px; height: 30px; display: block; }
+.brand-text { display: grid; line-height: 1.1; }
+.brand-tag { font-family: var(--font); font-size: 9.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--blue); margin-top: 3px; }
+.nav-pill {
+  display: flex; gap: 2px; align-items: center; padding: 5px; margin: 0 auto; border-radius: 999px;
+  background: rgba(255, 255, 255, .85); border: 1px solid var(--line); box-shadow: 0 8px 24px -18px hsl(221 83% 53% / .5);
+}
+.nav-links { display: flex; gap: 4px; flex: 1; align-items: center; }
 .nav-links a {
-  padding: 8px 14px; border-radius: 999px; color: var(--ink-2); font-weight: 500; font-size: 14px;
+  padding: 8px 16px; border-radius: 999px; color: var(--ink); font-weight: 500; font-size: 14px;
   transition: background .2s var(--ease), color .2s var(--ease);
 }
 .nav-links a:hover { background: var(--bg-soft); color: var(--blue); }
 .nav-links a.active { color: var(--blue); background: var(--bg-soft); }
-.nav-links a.cta { background: var(--blue); color: #fff; margin-left: 6px; font-weight: 600; box-shadow: 0 10px 24px -10px hsl(221 83% 53% / .7); }
+.nav-links a.cta {
+  background: var(--blue); color: #fff; font-weight: 600; padding: 11px 20px; display: inline-flex; gap: 8px; align-items: center;
+  box-shadow: 0 12px 26px -10px hsl(221 83% 53% / .75);
+}
 .nav-links a.cta:hover { background: var(--blue-deep); color: #fff; }
 @media (max-width: 760px) {
   .nav-links a:not(.cta):not(.active) { display: none; }
   .brand span { max-width: 40vw; overflow: hidden; text-overflow: ellipsis; }
+  .brand-tag { display: none; }
+  .nav-pill { margin: 0 0 0 auto; border: 0; background: transparent; box-shadow: none; padding: 0; }
 }
 
 /* ---------- typography ---------- */
@@ -93,12 +105,20 @@ button, input, select { font: inherit; color: inherit; }
   display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600;
   letter-spacing: .2em; text-transform: uppercase; color: var(--ink);
 }
+.eyebrow .sep { color: var(--faint); font-weight: 400; }
 .display {
   font-size: clamp(44px, 7.4vw, 104px); line-height: 1.02; letter-spacing: -.045em; font-weight: 700; margin: 16px 0 0;
 }
 .h2 { font-size: clamp(28px, 4vw, 48px); line-height: 1.05; letter-spacing: -.035em; font-weight: 700; margin: 0; }
 .h3 { font-size: 20px; letter-spacing: -.02em; font-weight: 700; margin: 0; }
-.lede { font-size: clamp(17px, 1.6vw, 21px); color: var(--muted); max-width: 680px; margin: 20px 0 0; line-height: 1.45; }
+.lede { font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); max-width: 680px; margin: 20px 0 0; line-height: 1.45; }
+.hero-ctas { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; margin-top: 32px; }
+.btn.lg { height: 58px; padding: 0 30px; font-size: 17px; }
+.link-u {
+  display: inline-flex; gap: 8px; align-items: center; font-weight: 600; font-size: 17px; color: var(--ink);
+  padding: 6px 0; border-bottom: 1.5px solid hsl(224 64% 14% / .35); transition: color .2s, border-color .2s;
+}
+.link-u:hover { color: var(--blue); border-color: var(--blue); }
 .io-text {
   background: var(--io); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: shine 7s ease-in-out infinite;
