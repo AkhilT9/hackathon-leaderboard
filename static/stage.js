@@ -4,8 +4,8 @@
   const SCENE_MS = 12000;
   const cfg = await HC.api("/api/config").catch(() => ({ name: "Catalyst" }));
   await HC.badges();
-  document.title = `Stage · ${cfg.name}`;
-  document.getElementById("eventName").textContent = cfg.name;
+  document.title = `Stage · ${HC.APP}`;
+  document.getElementById("eventName").textContent = HC.APP;
   HC.announce(cfg.announcement);
 
   // ?scene=N pins one scene (organisers can keep e.g. the podium up during announcements).

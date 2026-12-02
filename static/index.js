@@ -71,6 +71,9 @@
     document.getElementById("liveDot").classList.toggle("off", !s.live);
     document.getElementById("lede").textContent =
       `Every tool call, token and commit from ${s.participants} builders across ${s.teams} teams, updated as it happens.`;
+    document.getElementById("heroCtas").innerHTML =
+      `<a class="btn lg" href="${HC.withS("/join")}">${me ? "My sync command" : "Join the board"} ${HC.icon("arrow", 18)}</a>`
+      + `<a class="link-u" href="#board">See the rankings ${HC.icon("down", 16)}</a>`;
     const chips = [];
     if (d.event.end) chips.push(`<span class="chip dark" id="countdown"></span>`);
     if (me) chips.push(`<a class="chip" href="${link.player(me.name)}">${HC.icon("user", 14)} You: #${(d.players.find((p) => p.name === me.name) || {}).rank || "–"}</a>`);

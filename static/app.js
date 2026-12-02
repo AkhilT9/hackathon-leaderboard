@@ -2,6 +2,7 @@
 "use strict";
 
 const HC = (() => {
+  const APP = "Catalyst";  // the app's own name; the event/session name never replaces it
   const COLORS = ["#1a73e8", "#ea4335", "#f9ab00", "#1e8e3e", "#a142f4", "#12b5cb", "#e8710a", "#d01884"];
   const TIER = ["Locked", "Bronze", "Silver", "Gold"];
   const METRICS = {
@@ -115,6 +116,9 @@ const HC = (() => {
     trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
     flag: '<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>',
     up: '<path d="M12 19V5M5 12l7-7 7 7"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+    out: '<path d="M7 17 17 7M8 7h9v9"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
   };
   const RIM = [["#f1f2f5", "#d9dce2"], ["#f3c49a", "#a85a22"], ["#eef1f5", "#8c96a4"], ["#fae39a", "#c08c12"]];
@@ -220,7 +224,7 @@ const HC = (() => {
 
   async function nav(active) {
     try { config = await api("/api/config"); } catch (_) { config = { name: "Catalyst" }; }
-    document.title = document.title.replace("{event}", config.name);
+    document.title = document.title.replace("{event}", APP);
     announce(config.announcement);
     if (active !== "admin" && config.winners) renderWinnersPopup(config.winners);
     if (active !== "admin") {
@@ -237,14 +241,14 @@ const HC = (() => {
     if (el) {
       el.className = "nav";
       el.innerHTML = `<div class="wrap">
-        <a class="brand" href="${withS("/")}"><img class="brand-mark" src="/static/favicon.svg" alt="" width="24" height="24"><span>${esc(config.name)}</span></a>
-        <nav class="nav-links">${links.map(([h, l, k]) => `<a href="${withS(h)}" class="${k === active ? "active" : ""}">${l}</a>`).join("")}
-        <a href="${withS("/join")}" class="cta">${me() ? "My sync" : "Join"}</a></nav></div>`;
+        <a class="brand" href="${withS("/")}"><img class="brand-mark" src="/static/favicon.svg" alt="" width="30" height="30"><span class="brand-text"><span>${APP}</span><small class="brand-tag">Live agent leaderboard</small></span></a>
+        <nav class="nav-links"><div class="nav-pill">${links.map(([h, l, k]) => `<a href="${withS(h)}" class="${k === active ? "active" : ""}">${l}</a>`).join("")}</div>
+        <a href="${withS("/join")}" class="cta">${me() ? "My sync" : "Join free"} ${icon("out", 15)}</a></nav></div>`;
     }
     const foot = document.getElementById("footer");
     if (foot) {
       foot.className = "footer";
-      foot.innerHTML = `<div class="wrap"><span>${esc(config.name)} · live agent telemetry</span><span><a href="${withS("/admin")}" style="color:inherit;text-decoration:none;opacity:0.8;font-weight:600;">🔒 Admin Console</a> &middot; Only counts, tool names and timings leave a laptop.</span></div>`;
+      foot.innerHTML = `<div class="wrap"><span>${APP} · live agent leaderboard</span><span><a href="${withS("/admin")}" style="color:inherit;text-decoration:none;opacity:0.8;font-weight:600;">🔒 Admin Console</a> &middot; Only counts, tool names and timings leave a laptop.</span></div>`;
     }
     return config;
   }
@@ -292,7 +296,7 @@ const HC = (() => {
       <svg class="float-b" style="right:22%;top:170px" width="120" height="60" viewBox="0 0 120 60"><path d="M0 60a60 60 0 0 1 120 0z" fill="#f9ab00"/></svg>
       <svg class="float-a" style="right:1.5%;top:196px" width="72" height="72" viewBox="0 0 72 72"><rect width="72" height="72" rx="20" fill="#ea4335"/></svg>
       <svg class="float-c" style="right:18%;top:24px" width="76" height="76" viewBox="0 0 76 76"><circle cx="38" cy="38" r="30" fill="none" stroke="#1e8e3e" stroke-width="14"/></svg>
-      <svg class="float-b" style="right:31%;top:60px" width="54" height="54" viewBox="0 0 54 54"><path d="M27 0l27 27-27 27L0 27z" fill="#1e8e3e" opacity=".9"/></svg>
+      <svg class="float-b" style="right:31%;top:60px" width="54" height="54" viewBox="0 0 54 54"><path d="M27 0l27 27-27 27L0 27z" fill="#38bdf8" opacity=".9"/></svg>
     </div>`;
   }
 
@@ -364,6 +368,6 @@ const HC = (() => {
   }
 
   return { esc, fmt, fmtFull, fmtUsd, fmtHours, fmtPct, fmtMetric, fmtBadgeValue, ago, api, avatar, colorFor, memberColor, link,
-    icon, badge, badges, badgeRow, nav, me, countUp, shapes, describe, feedItem, toast, listen, hourlyBars,
+    APP, icon, badge, badges, badgeRow, nav, me, countUp, shapes, describe, feedItem, toast, listen, hourlyBars,
     copyButtons, withS, announce, METRICS, TIER, COLORS };
 })();

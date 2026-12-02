@@ -1,4 +1,4 @@
-# AI Agent Observability & Hackathon Leaderboard: Complete Explainer
+# Catalyst Hackathon Leaderboard: Complete Explainer
 
 This guide explains **what this system is**, **what we are achieving**, the **end-to-end data flow**, the **architecture layers**, **how the leaderboard connects multiple participants**, and **how remote control from a phone works**.
 
@@ -21,7 +21,7 @@ When engineers code during a hackathon or daily work, they use AI coding agents 
 - How healthy is an agent session?
 
 ### What We Are Achieving
-We created a **two-tier observability and gamification system**:
+We created a **two-tier telemetry and gamification system**:
 1. **Local Privacy-Preserving Agent Telemetry (`agentplay`)**:
    - Reads your local AI transcripts.
    - Strips away all private code, secrets, prompts, and file contents (**0% data leakage**).
@@ -275,7 +275,7 @@ C:\Users\akhil\AppData\Roaming\Python\Python314\Scripts\agentplay.exe export --l
 2. Enter your Name and Team.
 3. Copy the 1-line command and paste it into PowerShell or Bash:
    ```powershell
-   irm http://127.0.0.1:7400/join.ps1 | iex -args "-Name 'Akhil' -Team 'Observability'"
+   irm http://127.0.0.1:7400/join.ps1 | iex -args "-Name 'Akhil' -Team 'Alpha'"
    ```
    It automatically discovers your agent sessions, uploads your latest map, and keeps live sync running!
 
@@ -287,7 +287,7 @@ C:\Users\akhil\AppData\Roaming\Python\Python314\Scripts\agentplay.exe export --l
 **Option C — Terminal Command (Manual Upload)**:
 ```powershell
 Invoke-RestMethod -Method Post `
-  -Uri "http://192.168.1.50:7400/api/upload?participant=Akhil&team=Observability" `
+  -Uri "http://192.168.1.50:7400/api/upload?participant=Akhil&team=Alpha" `
   -InFile .\session.json.gz
 ```
 
