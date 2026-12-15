@@ -1,8 +1,8 @@
 name: Deploy to LeafCloud
 
-# Every merge to main builds the hub image, pushes it to GitHub Container Registry and deploys that exact
-# commit to LeafCloud. A failed health check makes LeafCloud roll back to the previous version, and the job
-# fails.
+# Every merge to main builds the hub image, uploads it to LeafCloud's image storage and deploys that exact
+# commit. A failed health check makes LeafCloud roll back to the previous version, and the job fails.
+# LEAF_TOKEN is a LeafCloud API key with the `apps` scope (key name: github-deploy).
 on:
   push:
     branches: [main]
@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 concurrency:
   group: deploy-leafcloud
@@ -36,20 +35,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build and push the image
-        run: |
-          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
-          TAG="${GITHUB_SHA::7}"
-          docker build -t "$IMAGE:$TAG" .
-          docker push "$IMAGE:$TAG"
-          echo "TAG=$TAG" >> "$GITHUB_ENV"
-
       - name: Install the leaf CLI
         run: |
           curl -fsSL https://leafcloud.in/install.sh | sh
@@ -58,4 +43,5 @@ jobs:
       - name: Deploy
         env:
           LEAF_TOKEN: ${{ secrets.LEAF_TOKEN }}
-        run: leaf app deploy "$APP" "$TAG" --wait
+        # Builds the Dockerfile, uploads the image to LeafCloud and deploys it, tagged with the commit.
+        run: leaf deploy --name "$APP" --yes

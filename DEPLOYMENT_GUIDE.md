@@ -81,24 +81,26 @@ gcloud compute resource-policies delete hackathon-hub-daily --region asia-south1
 # Deploying to LeafCloud
 
 The hub also runs on LeafCloud app hosting at <https://hackathon.apps.leafcloud.app>, as one container with a
-persistent `data` volume behind LeafCloud's HTTPS edge. `deploy/leafcloud/compose.yml` shows what runs there.
+persistent `data` volume (mounted at `/data`) behind LeafCloud's HTTPS edge. The image lives in LeafCloud's own
+image storage; port 7400 and the `/healthz` check are set on the app (`leaf app image hackathon --port 7400
+--health /healthz`).
 
 ## Automatic deploys
 
 `.github/workflows/deploy-leafcloud.yml` runs on every merge to `main` (and by hand from the Actions tab):
 
 1. runs the unit tests;
-2. builds the image and pushes it to `ghcr.io/akhilt9/hackathon-leaderboard:<short sha>`;
-3. runs `leaf app deploy hackathon <short sha> --wait`. LeafCloud starts the new container beside the old one,
-   checks `/healthz`, then switches traffic. If the health check fails it keeps the old version and the job fails.
+2. runs `leaf deploy --name hackathon`, which builds the Dockerfile, uploads the image to LeafCloud tagged with the
+   commit, and deploys it. LeafCloud starts the new container, checks `/healthz`, then switches traffic. If the
+   health check fails it keeps the old version and the job fails.
+
+To deploy by hand from a checkout: `leaf deploy --name hackathon`.
 
 ## One-time setup
 
 - **`LEAF_TOKEN` repository secret**: a LeafCloud API key with the apps scope, created by the app's owner
   (`leaf keys create --name github-deploy --can apps --expires 90d`). It can deploy and roll back apps, nothing else.
-- **Public package**: after the first run, set `ghcr.io/akhilt9/hackathon-leaderboard` to public
-  (GitHub → Packages → hackathon-leaderboard → Package settings → Change visibility), so the server can pull it.
-  The image holds only this repository's code.
+  Renew it before it expires: `leaf keys list` shows it.
 
 ## Settings
 
